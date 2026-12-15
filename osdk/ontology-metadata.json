@@ -1,0 +1,2313 @@
+{
+  "actionTypes": {
+    "append-audit-entry": {
+      "apiName": "append-audit-entry",
+      "description": "Append an immutable audit record for a governor decision.",
+      "displayName": "Append Audit Entry",
+      "operations": [
+        {
+          "objectTypeApiName": "AuditLedgerEntry",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "decisionType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DecisionType",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "entryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntryId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "immutable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Immutable",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RecordedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.append-audit-entry",
+      "status": "ACTIVE"
+    },
+    "initiate-curing-batch": {
+      "apiName": "initiate-curing-batch",
+      "description": "Start a new curing batch for harvested tobacco leaves.",
+      "displayName": "Initiate Curing Batch",
+      "operations": [
+        {
+          "objectTypeApiName": "CuringBatch",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "batchCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BatchCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "curingMethod": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CuringMethod",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "expectedDurationDays": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ExpectedDurationDays",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "humidityTarget": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HumidityTarget",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.initiate-curing-batch",
+      "status": "ACTIVE"
+    },
+    "record-leaf-grade": {
+      "apiName": "record-leaf-grade",
+      "description": "Log quality grading results for a cured leaf batch.",
+      "displayName": "Record Leaf Grade",
+      "operations": [
+        {
+          "objectTypeApiName": "LeafGradeRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gradeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GradeCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "gradedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GradedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "leafWeightKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "LeafWeightKg",
+          "required": true,
+          "typeClasses": []
+        },
+        "nicotinePercent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "NicotinePercent",
+          "required": true,
+          "typeClasses": []
+        },
+        "qualityPass": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "QualityPass",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-leaf-grade",
+      "status": "ACTIVE"
+    },
+    "register-field-plot": {
+      "apiName": "register-field-plot",
+      "description": "Register a new tobacco field plot with soil and location metadata.",
+      "displayName": "Register Field Plot",
+      "operations": [
+        {
+          "objectTypeApiName": "FieldPlot",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "areaHectares": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AreaHectares",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "irrigationCapable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IrrigationCapable",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastSoilTestDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastSoilTestDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "plotCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlotCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "soilType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SoilType",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-field-plot",
+      "status": "ACTIVE"
+    },
+    "schedule-field-operation": {
+      "apiName": "schedule-field-operation",
+      "description": "Schedule a field operation (planting, topping, harvesting, curing, or grading).",
+      "displayName": "Schedule Field Operation",
+      "operations": [
+        {
+          "objectTypeApiName": "FieldOperation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governorApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "GovernorApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "operationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "operationType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationType",
+          "required": true,
+          "typeClasses": []
+        },
+        "scheduledDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScheduledDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.schedule-field-operation",
+      "status": "ACTIVE"
+    },
+    "submit-procurement-order": {
+      "apiName": "submit-procurement-order",
+      "description": "Place a new procurement order for farm inputs.",
+      "displayName": "Submit Procurement Order",
+      "operations": [
+        {
+          "objectTypeApiName": "SupplyProcurement",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "inputCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InputCategory",
+          "required": true,
+          "typeClasses": []
+        },
+        "orderCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrderCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "orderedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OrderedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "quantityKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "QuantityKg",
+          "required": true,
+          "typeClasses": []
+        },
+        "unitCostYen": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "UnitCostYen",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.submit-procurement-order",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-isic-0115 under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "AuditLedgerEntry": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "loggedOperation",
+          "cardinality": "ONE",
+          "displayName": "loggedOperation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FieldOperation.operation-logged-in-ledger.AuditLedgerEntry",
+          "objectTypeApiName": "FieldOperation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "AuditLedgerEntry",
+        "datasources": [],
+        "description": "An append-only audit record capturing decisions, approvals, and holds.",
+        "displayName": "Audit Ledger Entry",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "actorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorId",
+            "rid": "ri.AuditLedgerEntry.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.AuditLedgerEntry.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decisionType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DecisionType",
+            "rid": "ri.AuditLedgerEntry.decisionType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.AuditLedgerEntry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.AuditLedgerEntry.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntryId",
+            "rid": "ri.AuditLedgerEntry.entryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.AuditLedgerEntry.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.AuditLedgerEntry.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "immutable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Immutable",
+            "rid": "ri.AuditLedgerEntry.immutable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RecordedAt",
+            "rid": "ri.AuditLedgerEntry.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.AuditLedgerEntry.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.AuditLedgerEntry.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.AuditLedgerEntry",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CuringBatch": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "producingOperation",
+          "cardinality": "ONE",
+          "displayName": "producingOperation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FieldOperation.operation-produces-batch.CuringBatch",
+          "objectTypeApiName": "FieldOperation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "gradeRecords",
+          "cardinality": "MANY",
+          "displayName": "gradeRecords",
+          "linkTypeRid": "ri.CuringBatch.batch-yields-grades.LeafGradeRecord",
+          "objectTypeApiName": "LeafGradeRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CuringBatch",
+        "datasources": [],
+        "description": "A batch of tobacco leaves undergoing curing (air-curing or flue-curing).",
+        "displayName": "Curing Batch",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "batchCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BatchCode",
+            "rid": "ri.CuringBatch.batchCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CuringBatch.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "curingMethod": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CuringMethod",
+            "rid": "ri.CuringBatch.curingMethod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CuringBatch.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CuringBatch.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CuringBatch.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "expectedDurationDays": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ExpectedDurationDays",
+            "rid": "ri.CuringBatch.expectedDurationDays",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CuringBatch.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "humidityTarget": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "HumidityTarget",
+            "rid": "ri.CuringBatch.humidityTarget",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.CuringBatch.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CuringBatch.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CuringBatch.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CuringBatch",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "FieldOperation": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "plot",
+          "cardinality": "ONE",
+          "displayName": "plot",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FieldPlot.plot-has-operations.FieldOperation",
+          "objectTypeApiName": "FieldPlot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "curingBatches",
+          "cardinality": "MANY",
+          "displayName": "curingBatches",
+          "linkTypeRid": "ri.FieldOperation.operation-produces-batch.CuringBatch",
+          "objectTypeApiName": "CuringBatch",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "supportingProcurement",
+          "cardinality": "ONE",
+          "displayName": "supportingProcurement",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SupplyProcurement.procurement-supports-operation.FieldOperation",
+          "objectTypeApiName": "SupplyProcurement",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "ledgerEntries",
+          "cardinality": "MANY",
+          "displayName": "ledgerEntries",
+          "linkTypeRid": "ri.FieldOperation.operation-logged-in-ledger.AuditLedgerEntry",
+          "objectTypeApiName": "AuditLedgerEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "FieldOperation",
+        "datasources": [],
+        "description": "A scheduled or completed field operation (planting, topping, harvesting, curing, grading).",
+        "displayName": "Field Operation",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.FieldOperation.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FieldOperation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.FieldOperation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.FieldOperation.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.FieldOperation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.FieldOperation.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governorApproved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "GovernorApproved",
+            "rid": "ri.FieldOperation.governorApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperationCode",
+            "rid": "ri.FieldOperation.operationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operationType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperationType",
+            "rid": "ri.FieldOperation.operationType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduledDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ScheduledDate",
+            "rid": "ri.FieldOperation.scheduledDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.FieldOperation.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.FieldOperation.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.FieldOperation",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "FieldPlot": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "operations",
+          "cardinality": "MANY",
+          "displayName": "operations",
+          "linkTypeRid": "ri.FieldPlot.plot-has-operations.FieldOperation",
+          "objectTypeApiName": "FieldOperation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "FieldPlot",
+        "datasources": [],
+        "description": "A registered tobacco field plot with soil, location, and season metadata.",
+        "displayName": "Field Plot",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "areaHectares": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AreaHectares",
+            "rid": "ri.FieldPlot.areaHectares",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FieldPlot.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.FieldPlot.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.FieldPlot.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.FieldPlot.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.FieldPlot.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "irrigationCapable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IrrigationCapable",
+            "rid": "ri.FieldPlot.irrigationCapable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastSoilTestDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastSoilTestDate",
+            "rid": "ri.FieldPlot.lastSoilTestDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "plotCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlotCode",
+            "rid": "ri.FieldPlot.plotCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "soilType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SoilType",
+            "rid": "ri.FieldPlot.soilType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.FieldPlot.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.FieldPlot.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.FieldPlot",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "LeafGradeRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sourceBatch",
+          "cardinality": "ONE",
+          "displayName": "sourceBatch",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CuringBatch.batch-yields-grades.LeafGradeRecord",
+          "objectTypeApiName": "CuringBatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "LeafGradeRecord",
+        "datasources": [],
+        "description": "Quality grading record for harvested tobacco leaves.",
+        "displayName": "Leaf Grade Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.LeafGradeRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.LeafGradeRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.LeafGradeRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.LeafGradeRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.LeafGradeRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gradeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GradeCode",
+            "rid": "ri.LeafGradeRecord.gradeCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gradedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GradedAt",
+            "rid": "ri.LeafGradeRecord.gradedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "leafWeightKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "LeafWeightKg",
+            "rid": "ri.LeafGradeRecord.leafWeightKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "nicotinePercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "NicotinePercent",
+            "rid": "ri.LeafGradeRecord.nicotinePercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "qualityPass": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "QualityPass",
+            "rid": "ri.LeafGradeRecord.qualityPass",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.LeafGradeRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.LeafGradeRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.LeafGradeRecord",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "SupplyProcurement": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "supportedOperations",
+          "cardinality": "MANY",
+          "displayName": "supportedOperations",
+          "linkTypeRid": "ri.SupplyProcurement.procurement-supports-operation.FieldOperation",
+          "objectTypeApiName": "FieldOperation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "SupplyProcurement",
+        "datasources": [],
+        "description": "A procurement order for seeds, fertilizer, or other farm inputs.",
+        "displayName": "Supply Procurement",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SupplyProcurement.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.SupplyProcurement.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SupplyProcurement.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.SupplyProcurement.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.SupplyProcurement.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "inputCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InputCategory",
+            "rid": "ri.SupplyProcurement.inputCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "orderCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrderCode",
+            "rid": "ri.SupplyProcurement.orderCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "orderedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OrderedAt",
+            "rid": "ri.SupplyProcurement.orderedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quantityKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "QuantityKg",
+            "rid": "ri.SupplyProcurement.quantityKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unitCostYen": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "UnitCostYen",
+            "rid": "ri.SupplyProcurement.unitCostYen",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.SupplyProcurement.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.SupplyProcurement.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.SupplyProcurement",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiCloudItonamiIsic0115",
+    "description": "Ontology for ISIC Rev. 4 0115 tobacco-growing field management, curing, grading, and supply procurement under a governor-gated actor pattern.",
+    "displayName": "Tobacco Growing Operations Coordination",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-011-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

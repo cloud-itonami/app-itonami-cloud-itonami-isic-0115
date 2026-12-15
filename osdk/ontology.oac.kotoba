@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0115
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tobaccogrowingoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0115")
+  (:iri-base "https://itonami.cloud/ns/tobacco-growing-operations#")
+
+  (class :tobacco-growing-operations/FieldPlot
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-growing-operations/DomainGovernedArtifact])
+    (:primary-key :tobacco-growing-operations/entityId)
+    (:required [:tobacco-growing-operations/entityId :tobacco-growing-operations/plotCode :tobacco-growing-operations/soilType :tobacco-growing-operations/areaHectares :tobacco-growing-operations/lastSoilTestDate :tobacco-growing-operations/irrigationCapable])
+    (:invariant "Must not commit directly; all decisions route through the governor.")
+    (:meaning "Advisory actor that evaluates field operations and proposes decisions based on facts and registry state."))
+
+  (class :tobacco-growing-operations/CuringBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-growing-operations/DomainGovernedArtifact])
+    (:primary-key :tobacco-growing-operations/entityId)
+    (:required [:tobacco-growing-operations/entityId :tobacco-growing-operations/batchCode :tobacco-growing-operations/curingMethod :tobacco-growing-operations/startedAt :tobacco-growing-operations/expectedDurationDays :tobacco-growing-operations/humidityTarget])
+    (:invariant "Every commit or hold must produce an append-only audit ledger entry.")
+    (:meaning "Governance actor that gates operations, enforcing cost thresholds, closed-op allowlists, and approval workflows."))
+
+  (class :tobacco-growing-operations/LeafGradeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-growing-operations/DomainGovernedArtifact])
+    (:primary-key :tobacco-growing-operations/entityId)
+    (:required [:tobacco-growing-operations/entityId :tobacco-growing-operations/gradeCode :tobacco-growing-operations/leafWeightKg :tobacco-growing-operations/nicotinePercent :tobacco-growing-operations/gradedAt :tobacco-growing-operations/qualityPass])
+    (:invariant "Must interrupt before request-approval and support checkpoint-based resume.")
+    (:meaning "Composed actor (tobaccoops.operation) that orchestrates the intake-advise-govern-decide pipeline via langgraph StateGraph."))
+
+  (class :tobacco-growing-operations/SupplyProcurement
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-growing-operations/DomainGovernedArtifact])
+    (:primary-key :tobacco-growing-operations/entityId)
+    (:required [:tobacco-growing-operations/entityId :tobacco-growing-operations/orderCode :tobacco-growing-operations/inputCategory :tobacco-growing-operations/quantityKg :tobacco-growing-operations/unitCostYen :tobacco-growing-operations/orderedAt])
+    (:invariant "Entries are immutable once appended; no mutation or deletion is permitted.")
+    (:meaning "Append-only store (tobaccoops.store/ledger) recording all decisions, approvals, and holds."))
+
+  (class :tobacco-growing-operations/FieldOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-growing-operations/DomainGovernedArtifact])
+    (:primary-key :tobacco-growing-operations/entityId)
+    (:required [:tobacco-growing-operations/entityId :tobacco-growing-operations/operationCode :tobacco-growing-operations/operationType :tobacco-growing-operations/scheduledDate :tobacco-growing-operations/completedAt :tobacco-growing-operations/governorApproved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A scheduled or completed field operation (planting, topping, harvesting, curing, grading)."))
+
+  (class :tobacco-growing-operations/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-growing-operations/DomainGovernedArtifact])
+    (:primary-key :tobacco-growing-operations/entityId)
+    (:required [:tobacco-growing-operations/entityId :tobacco-growing-operations/entryId :tobacco-growing-operations/decisionType :tobacco-growing-operations/actorId :tobacco-growing-operations/recordedAt :tobacco-growing-operations/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only audit record capturing decisions, approvals, and holds."))
+
+  (relation :tobacco-growing-operations/plotHasOperations
+    (:from :tobacco-growing-operations/FieldPlot)
+    (:to :tobacco-growing-operations/FieldOperation)
+    (:foreign-key :tobacco-growing-operations/entityId))
+
+  (relation :tobacco-growing-operations/operationProducesBatch
+    (:from :tobacco-growing-operations/FieldOperation)
+    (:to :tobacco-growing-operations/CuringBatch)
+    (:foreign-key :tobacco-growing-operations/entityId))
+
+  (relation :tobacco-growing-operations/batchYieldsGrades
+    (:from :tobacco-growing-operations/CuringBatch)
+    (:to :tobacco-growing-operations/LeafGradeRecord)
+    (:foreign-key :tobacco-growing-operations/entityId))
+
+  (relation :tobacco-growing-operations/procurementSupportsOperation
+    (:from :tobacco-growing-operations/SupplyProcurement)
+    (:to :tobacco-growing-operations/FieldOperation)
+    (:foreign-key :tobacco-growing-operations/entityId))
+
+  (relation :tobacco-growing-operations/operationLoggedInLedger
+    (:from :tobacco-growing-operations/FieldOperation)
+    (:to :tobacco-growing-operations/AuditLedgerEntry)
+    (:foreign-key :tobacco-growing-operations/entityId))
+
+  (action :tobacco-growing-operations/register-field-plot
+    (:target :tobacco-growing-operations/FieldPlot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new tobacco field plot with soil and location metadata."))
+
+  (action :tobacco-growing-operations/initiate-curing-batch
+    (:target :tobacco-growing-operations/CuringBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Start a new curing batch for harvested tobacco leaves."))
+
+  (action :tobacco-growing-operations/record-leaf-grade
+    (:target :tobacco-growing-operations/LeafGradeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log quality grading results for a cured leaf batch."))
+
+  (action :tobacco-growing-operations/submit-procurement-order
+    (:target :tobacco-growing-operations/SupplyProcurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Place a new procurement order for farm inputs."))
+
+  (action :tobacco-growing-operations/schedule-field-operation
+    (:target :tobacco-growing-operations/FieldOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule a field operation (planting, topping, harvesting, curing, or grading)."))
+
+  (action :tobacco-growing-operations/append-audit-entry
+    (:target :tobacco-growing-operations/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit record for a governor decision."))
+
+)
