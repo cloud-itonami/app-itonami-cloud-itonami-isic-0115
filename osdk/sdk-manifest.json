@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-011-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic0115",
+  "ontologySha256": "71e3aae35e838afa30d7e3e2ec261132cffaeb310ad7d3c153684d5175cfca6f",
+  "ontologyMetadataSha256": "8d715bff52c4a01b5362c6af7126675478a9eba6ca226184ba9442fe60f26270",
+  "sdkTreeSha256": "080a4b7dc65ba8db61fe958d8629b42113ad0276f966c73a2888a8efd50c6a89",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a0a820a945d014fdbeecff1c4a67dc332768415b1ba2a0c2ba2c9716bce0c877"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "041ebb2983a3026e2e45f785ffbe8a3d43fd4d659f9675102e33d49968add3df"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c68db3ce47fd920a54be11ce549b3c4741239a72af063f907b6f92f74f9c4c3a"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "9d167fff98046e717468fd2e06a5436b720c3c23d7498a32aa40cb6b87cd3082"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateCuringBatch.ts",
+      "sha256": "4c8be599adc920b160486b8f9861fdf4f46aa0ff8b2edd91e48e46058da62d68"
+    },
+    {
+      "path": "sdk/ontology/actions/recordLeafGrade.ts",
+      "sha256": "8f0d8e66c3becc538e16f1261c46f9494e7e15570faa7306e8746300c48aa243"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFieldPlot.ts",
+      "sha256": "61f8c66acc5ac402108253fa7f98ee4ed6d744d6dde3cc81763e26c49e2a3f30"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleFieldOperation.ts",
+      "sha256": "23668834012bc9e58df86b53599abce82ad8fbb77c6a043586e61d85ff5f62f6"
+    },
+    {
+      "path": "sdk/ontology/actions/submitProcurementOrder.ts",
+      "sha256": "4c3c92f0bc16ab8e5ff7e6dcf57157b78a3b2b52fd78db485b64d14deb7b6bbe"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a8dbd27aaed1464443ebce8989831820becab1e94d000215d0421ea32036dcef"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "874df7fac1dc9efb8b0476d781a75973bf4f9993734ea31b6d4fb8c712a569fe"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "753140b4f32d6d508bd3483f893d4a1667fa43499630350b3407441394953b52"
+    },
+    {
+      "path": "sdk/ontology/objects/CuringBatch.ts",
+      "sha256": "80fcf5826eac7a2e546f7fed4d4d3a8ed3bdcfadeaaf56b29ac2b198cf08b4af"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldOperation.ts",
+      "sha256": "5bfd5a587a1c6095335d59b4050802a0899194e23874af0f5ee3d9e716002026"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldPlot.ts",
+      "sha256": "bc7f7d341264527c5d90b48276a724db96e9f3fef932000456928a1e689027ef"
+    },
+    {
+      "path": "sdk/ontology/objects/LeafGradeRecord.ts",
+      "sha256": "549a3d7da5751ae07521957f958bea232c62383fc33f0243a0252d21e53c2cec"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyProcurement.ts",
+      "sha256": "20504a7b5ab454c49b5838675a662c8d2bbd7f88ce69de5775c0db44d1f090bd"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
